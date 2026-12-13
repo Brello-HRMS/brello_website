@@ -4,7 +4,7 @@ import gsap from "gsap";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FadeIn } from "@/components/FadeIn";
-import { Badge } from "@/components/ui/badge";
+import { SubpageHero } from "@/components/SubpageHero";
 import { Button } from "@/components/ui/button";
 
 const TOPICS = [
@@ -81,24 +81,15 @@ export default function ContactPage() {
     <div className="min-h-screen bg-white">
       <Navbar />
 
-      {/* Hero */}
-      <section className="pt-28 pb-14 bg-gradient-to-b from-[#faf9ff] to-white">
-        <div className="max-w-3xl mx-auto px-4 text-center">
-          <FadeIn>
-            <Badge variant="outline" className="border-[#7F56D9]/30 text-[#7F56D9] mb-5">
-              Contact
-            </Badge>
-            <h1 className="text-5xl font-black text-gray-900 mb-4 tracking-tight">Get in touch</h1>
-            <p className="text-xl text-gray-500 leading-relaxed">
-              Have a question, need a demo, or just want to say hi?
-              We'd love to hear from you.
-            </p>
-          </FadeIn>
-        </div>
-      </section>
+      <SubpageHero
+        eyebrow="Contact"
+        title="Get in"
+        accent="touch."
+        subtitle="Have a question, need a demo, or want help migrating your team? We'd love to hear from you."
+      />
 
       {/* Main */}
-      <section className="pb-28">
+      <section className="relative z-10 -mt-8 rounded-t-[2rem] bg-white pt-16 pb-28">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-5 gap-12">
             {/* Info */}
@@ -154,7 +145,7 @@ export default function ContactPage() {
                     </svg>
                   </div>
                   <h3 className="text-2xl font-black text-gray-900 mb-2">Message sent!</h3>
-                  <p className="text-gray-500 mb-6">Thanks for reaching out. We'll get back to you within 24 hours.</p>
+                  <p className="text-gray-500 mb-6">Thanks for reaching out. We&apos;ll get back to you within 24 hours.</p>
                   <Button
                     variant="outline"
                     onClick={() => { setSubmitted(false); setForm({ name: "", email: "", topic: "General Inquiry", message: "" }); }}

@@ -1,19 +1,19 @@
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FadeIn } from "@/components/FadeIn";
-import { Badge } from "@/components/ui/badge";
+import { SubpageHero } from "@/components/SubpageHero";
 import Link from "next/link";
 
 const STEPS = [
   {
     number: "01",
-    title: "Create Your Company Account",
+    title: "Select a Plan & Verify via Email OTP",
     time: "~2 minutes",
-    desc: "Sign up with your work email and fill in your company details — name, industry, company size, and location. Verify your email and you're in.",
+    desc: "Pick Standard or Premium on the Pricing page (your plan_id carries straight into registration), enter your name, work email, and phone, and verify with a 6-digit email OTP — no passwords required.",
     points: [
-      "No credit card required to get started",
-      "Supports all company sizes and industries",
-      "Instant access to the full platform on sign-up",
+      "No password or credit card required upfront",
+      "Plan selection (plan_id) carries automatically from Pricing",
+      "30-day full-featured free trial on every plan",
     ],
     mockup: "signup",
   },
@@ -82,28 +82,28 @@ const STEPS = [
 function StepMockup({ type }: { type: string }) {
   const mockups: Record<string, React.ReactNode> = {
     signup: (
-      <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-6 space-y-4">
+      <div className="bg-white rounded-3xl shadow-[0_20px_60px_-15px_rgba(57,42,70,0.12)] p-6 space-y-4">
         <div className="text-center mb-2">
-          <div className="w-10 h-10 bg-[#7F56D9] rounded-xl mx-auto mb-3 flex items-center justify-center">
-            <span className="text-white font-black text-sm">B</span>
+          <div className="w-10 h-10 bg-[#6d28d9] rounded-xl mx-auto mb-3 flex items-center justify-center">
+            <span className="text-white font-black text-sm">b</span>
           </div>
-          <p className="font-bold text-gray-900">Create your account</p>
+          <p className="font-bold text-[#392a46]">Passwordless OTP Sign-Up</p>
         </div>
         {[
-          { label: "Company Name", value: "Acme Technologies" },
-          { label: "Work Email", value: "hr@acme.com" },
-          { label: "Team Size", value: "51–200 employees" },
+          { label: "Selected Plan (URL)", value: "Standard · ₹99 / emp / mo" },
+          { label: "Work Email", value: "founder@company.in" },
+          { label: "Email OTP", value: "6-digit one-time code" },
         ].map((f) => (
           <div key={f.label}>
-            <p className="text-xs text-gray-500 mb-1">{f.label}</p>
-            <div className="h-9 bg-gray-50 border border-gray-200 rounded-lg px-3 flex items-center">
-              <span className="text-sm text-gray-700">{f.value}</span>
+            <p className="text-xs text-[#475467] mb-1">{f.label}</p>
+            <div className="h-9 bg-[#f5f3ff]/70 rounded-lg px-3 flex items-center">
+              <span className="text-sm text-[#392a46] font-medium">{f.value}</span>
             </div>
           </div>
         ))}
-        <button className="w-full h-10 bg-[#7F56D9] text-white text-sm font-semibold rounded-lg">
-          Create Account →
-        </button>
+        <div className="w-full h-10 bg-[#6d28d9] text-white text-sm font-semibold rounded-full flex items-center justify-center">
+          Verify OTP &amp; Launch →
+        </div>
       </div>
     ),
     structure: (
@@ -207,7 +207,7 @@ function StepMockup({ type }: { type: string }) {
             </svg>
           </div>
           <div>
-            <p className="text-sm font-bold text-green-800">You're live on Brello! 🎉</p>
+            <p className="text-sm font-bold text-green-800">You&apos;re live on Brello!</p>
             <p className="text-xs text-green-600">48 employees have been invited</p>
           </div>
         </div>
@@ -235,25 +235,15 @@ export default function HowToUsePage() {
     <div className="min-h-screen bg-white">
       <Navbar />
 
-      {/* Hero */}
-      <section className="pt-28 pb-16 bg-gradient-to-b from-[#faf9ff] to-white">
-        <div className="max-w-3xl mx-auto px-4 text-center">
-          <FadeIn>
-            <Badge variant="outline" className="border-[#7F56D9]/30 text-[#7F56D9] mb-5">
-              Getting Started
-            </Badge>
-            <h1 className="text-5xl font-black text-gray-900 mb-4 tracking-tight">
-              Up and running in under an hour
-            </h1>
-            <p className="text-xl text-gray-500 leading-relaxed">
-              No consultants. No 3-day onboarding calls. Just follow these steps and your team will be live on Brello today.
-            </p>
-          </FadeIn>
-        </div>
-      </section>
+      <SubpageHero
+        eyebrow="Getting Started"
+        title="Up and running"
+        accent="in under an hour."
+        subtitle="No consultants. No 3-day onboarding calls. Select a plan, verify via email OTP, and your team is live on Brello today."
+      />
 
       {/* Steps */}
-      <section className="py-16 pb-28">
+      <section className="relative z-10 -mt-8 rounded-t-[2rem] bg-white py-20 pb-28">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           {STEPS.map((step, i) => (
             <div

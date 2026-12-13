@@ -1,7 +1,7 @@
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FadeIn } from "@/components/FadeIn";
-import { Badge } from "@/components/ui/badge";
+import { SubpageHero } from "@/components/SubpageHero";
 import Link from "next/link";
 
 const TEAM = [
@@ -73,26 +73,15 @@ export default function TeamPage() {
     <div className="min-h-screen bg-white">
       <Navbar />
 
-      {/* Hero */}
-      <section className="pt-28 pb-16 bg-gradient-to-b from-[#faf9ff] to-white">
-        <div className="max-w-3xl mx-auto px-4 text-center">
-          <FadeIn>
-            <Badge variant="outline" className="border-[#7F56D9]/30 text-[#7F56D9] mb-5">
-              The Team
-            </Badge>
-            <h1 className="text-5xl font-black text-gray-900 mb-4 tracking-tight">
-              Small team. Big mission.
-            </h1>
-            <p className="text-xl text-gray-500 leading-relaxed">
-              We're a group of engineers, designers, and product people who got tired of bad HR software
-              and decided to build something better.
-            </p>
-          </FadeIn>
-        </div>
-      </section>
+      <SubpageHero
+        eyebrow="The Team"
+        title="Small team."
+        accent="Big mission."
+        subtitle="We're a group of engineers, designers, and product people who got tired of bad HR software and decided to build something better."
+      />
 
       {/* Team grid */}
-      <section className="py-20">
+      <section className="relative z-10 -mt-8 rounded-t-[2rem] bg-white py-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
             {TEAM.map((member, i) => (
@@ -155,11 +144,11 @@ export default function TeamPage() {
         <div className="absolute -top-20 right-0 w-80 h-80 bg-[#7F56D9]/15 rounded-full blur-[80px]" />
         <FadeIn className="relative z-10 max-w-2xl mx-auto px-4 text-center">
           <span className="inline-block bg-[#7F56D9]/20 text-[#c4a8ff] text-xs font-semibold px-4 py-2 rounded-full mb-5 border border-[#7F56D9]/30">
-            We're hiring
+            We&apos;re hiring
           </span>
           <h2 className="text-4xl font-black text-white mb-4">Come build with us</h2>
           <p className="text-gray-300 mb-8 leading-relaxed">
-            We're looking for engineers, designers, and customer success folks who care about building great software
+            We&apos;re looking for engineers, designers, and customer success folks who care about building great software
             and helping HR teams do their best work.
           </p>
           <Link

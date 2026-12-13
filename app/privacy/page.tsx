@@ -64,7 +64,7 @@ export default function PrivacyPage() {
       <section className="py-16">
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
           <p className="text-gray-600 leading-relaxed mb-12 text-base">
-            At Brello, protecting your data and your employees' data is not just a legal obligation — it's a core responsibility we take seriously. This policy explains how we collect, use, store, and protect information when you use our platform.
+            At Brello, protecting your data and your employees&apos; data is not just a legal obligation — it&apos;s a core responsibility we take seriously. This policy explains how we collect, use, store, and protect information when you use our platform.
           </p>
           <div className="space-y-10">
             {sections.map((section) => (

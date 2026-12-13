@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { 
-  Users, CalendarCheck2, HandCoins, CheckCircle2, Clock, XCircle,
+  Users, HandCoins, CheckCircle2, Clock, XCircle,
   LayoutDashboard, CalendarCheck, FileX, Layers, 
   FileText, Circle, Globe, Fingerprint, Receipt, Megaphone, Calendar,
   ChevronDown, ChevronUp, Search as SearchIcon, Command
@@ -15,7 +15,7 @@ import { EmployeesModule } from "./modules/EmployeesModule";
 import { AttendanceModule } from "./modules/AttendanceModule";
 import { PayrollModule } from "./modules/PayrollModule";
 import { LeavesModule } from "./modules/LeavesModule";
-import { Module, AttStatus, LeaveStatus, Employee, LeaveReq } from "./types";
+import { Module, AttStatus, Employee, LeaveReq } from "./types";
 
 // ─── Sample data ──────────────────────────────────────────────────────────────
 const INIT_EMPLOYEES: Employee[] = [

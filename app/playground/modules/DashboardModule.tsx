@@ -91,14 +91,14 @@ export function DashboardModule({
             <h3 className="font-semibold text-gray-900 text-[15px] mb-4">Quick Actions</h3>
             <div className="grid grid-cols-2 gap-3">
               {[
-                { label: "View Attendance", icon: <CalendarCheck2 size={24} className="text-gray-500" />, mod: "attendance" },
-                { label: "Run Payroll", icon: <HandCoins size={24} className="text-gray-500" />, mod: "payroll" },
-                { label: "Approve Leaves", icon: <CheckCircle2 size={24} className="text-gray-500" />, mod: "leaves" },
-                { label: "Directory", icon: <Users size={24} className="text-gray-500" />, mod: "employees" },
+                { label: "View Attendance", icon: <CalendarCheck2 size={24} className="text-gray-500" />, mod: "attendance" as Module },
+                { label: "Run Payroll", icon: <HandCoins size={24} className="text-gray-500" />, mod: "payroll" as Module },
+                { label: "Approve Leaves", icon: <CheckCircle2 size={24} className="text-gray-500" />, mod: "leaves" as Module },
+                { label: "Directory", icon: <Users size={24} className="text-gray-500" />, mod: "employees" as Module },
               ].map((a) => (
                 <button
                   key={a.label}
-                  onClick={() => onSwitch(a.mod as any)}
+                  onClick={() => onSwitch(a.mod)}
                   className="w-full flex flex-col items-center justify-center gap-2.5 bg-[#fcfcfd] border border-[#eaecf0] hover:border-[#7F56D9]/40 hover:bg-[#faf9ff] rounded-lg p-4 text-[13px] font-semibold text-gray-700 transition-all"
                 >
                   {a.icon}

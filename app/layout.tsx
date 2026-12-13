@@ -10,11 +10,39 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Brello — Modern HRMS Platform",
+  metadataBase: new URL("https://brello.co.in"),
+  title: {
+    default: "Brello — HRMS, Attendance & Indian Payroll",
+    template: "%s | Brello HRMS",
+  },
   description:
-    "One platform for attendance, payroll, leaves, and everything HR — without the complexity. Built for growing teams.",
-  keywords:
-    "HRMS, HR software, payroll, attendance, leave management, employee management",
+    "Unified HRMS for Indian teams: Email OTP authentication, geo-fenced attendance, leave policies, offer portals, and PF/ESI/PT/TDS payroll runs.",
+  keywords: [
+    "HRMS India",
+    "Indian payroll software",
+    "attendance tracking",
+    "leave management",
+    "PF ESI TDS payroll",
+    "Brello HRMS",
+  ],
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: "https://brello.co.in",
+    siteName: "Brello HRMS",
+    title: "Brello — HRMS, Attendance & Indian Payroll",
+    description:
+      "Email OTP auth, geo-fenced attendance, leave policies, offer portals, and PF/ESI/PT/TDS payroll in one unified system.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Brello — HRMS, Attendance & Indian Payroll",
+    description:
+      "Email OTP auth, geo-fenced attendance, leave policies, offer portals, and PF/ESI/PT/TDS payroll in one unified system.",
+  },
 };
 
 export default function RootLayout({

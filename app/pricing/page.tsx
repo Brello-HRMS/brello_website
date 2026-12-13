@@ -4,7 +4,7 @@ import gsap from "gsap";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FadeIn } from "@/components/FadeIn";
-import { Badge } from "@/components/ui/badge";
+import { SubpageHero } from "@/components/SubpageHero";
 import { Button } from "@/components/ui/button";
 import { usePlans, type PublicPlan } from "@/lib/plans";
 import { getRegisterUrl } from "@/lib/urls";
@@ -85,45 +85,19 @@ export default function PricingPage() {
     <div className="min-h-screen bg-white">
       <Navbar />
 
-      {/* Hero */}
-      <section className="pt-28 pb-16 bg-gradient-to-b from-[#faf9ff] to-white">
-        <div className="max-w-3xl mx-auto px-4 text-center">
-          <FadeIn>
-            <Badge
-              variant="outline"
-              className="border-[#7F56D9]/30 text-[#7F56D9] mb-5"
-            >
-              Pricing
-            </Badge>
-            <h1 className="text-5xl font-black text-gray-900 mb-4 tracking-tight">
-              Simple, transparent pricing
-            </h1>
-            <p className="text-xl text-gray-500 mb-4">
-              Every plan includes a 30-day free trial. No card required, no
-              surprises.
-            </p>
-            <div className="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm font-semibold px-4 py-2 rounded-full mb-6">
-              <svg
-                className="w-4 h-4"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={2.5}
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M5 13l4 4L19 7"
-                />
-              </svg>
-              30 days free · No credit card needed
-            </div>
-          </FadeIn>
+      <SubpageHero
+        eyebrow="Pricing"
+        title="Simple, transparent"
+        accent="pricing."
+        subtitle="Every plan includes a 30-day free trial. No credit card required, billed per active employee."
+      >
+        <div className="inline-flex items-center gap-2 bg-[#ecfdf3] text-[#067647] text-xs sm:text-sm font-semibold px-4 py-2 rounded-full">
+          30 days free · No credit card needed
         </div>
-      </section>
+      </SubpageHero>
 
       {/* Plans */}
-      <section className="pb-28">
+      <section className="relative z-10 -mt-8 rounded-t-[2rem] bg-white pt-16 pb-28">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 gap-6 items-stretch">
             {loading ? (

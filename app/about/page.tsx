@@ -1,7 +1,7 @@
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FadeIn } from "@/components/FadeIn";
-import { Badge } from "@/components/ui/badge";
+import { SubpageHero } from "@/components/SubpageHero";
 import Link from "next/link";
 
 const VALUES = [
@@ -28,10 +28,10 @@ const VALUES = [
 ];
 
 const STATS = [
-  { value: "200+", label: "Companies" },
-  { value: "50,000+", label: "Employees managed" },
-  { value: "1M+", label: "Attendance records" },
-  { value: "₹100Cr+", label: "Payroll processed" },
+  { value: "30 Days", label: "Free trial on all plans" },
+  { value: "100%", label: "OTP passwordless auth" },
+  { value: "PF · ESI", label: "PT & TDS automated" },
+  { value: "18% GST", label: "Compliant Razorpay billing" },
 ];
 
 export default function AboutPage() {
@@ -39,27 +39,15 @@ export default function AboutPage() {
     <div className="min-h-screen bg-white">
       <Navbar />
 
-      {/* Hero */}
-      <section className="pt-28 pb-20 bg-gradient-to-b from-[#faf9ff] to-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-          <FadeIn>
-            <Badge variant="outline" className="border-[#7F56D9]/30 text-[#7F56D9] mb-5">
-              About Brello
-            </Badge>
-            <h1 className="text-5xl lg:text-6xl font-black text-gray-900 mb-6 tracking-tight leading-tight">
-              Built with one mission:{" "}
-              <span className="text-[#7F56D9]">make HR human again.</span>
-            </h1>
-            <p className="text-xl text-gray-500 max-w-2xl mx-auto leading-relaxed">
-              We got tired of watching great companies struggle with spreadsheets, clunky enterprise software,
-              and 12-step payroll processes. So we built something better.
-            </p>
-          </FadeIn>
-        </div>
-      </section>
+      <SubpageHero
+        eyebrow="About Brello"
+        title="Built with one mission:"
+        accent="make HR human again."
+        subtitle="We got tired of watching great companies struggle with spreadsheets, clunky enterprise software, and 12-step payroll processes. So we built something better."
+      />
 
       {/* Stats */}
-      <section className="py-16 bg-[#1a0d2e]">
+      <section className="relative z-10 -mt-8 rounded-t-[2rem] py-16 bg-[#392a46]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {STATS.map((s, i) => (
@@ -73,7 +61,7 @@ export default function AboutPage() {
       </section>
 
       {/* Story */}
-      <section className="py-24">
+      <section className="relative z-20 -mt-8 rounded-t-[2rem] bg-white py-24">
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
           <FadeIn>
             <h2 className="text-3xl font-black text-gray-900 mb-6">Our story</h2>
@@ -85,7 +73,7 @@ export default function AboutPage() {
               </p>
               <p>
                 The existing HRMS options were either too expensive for smaller companies, too complicated to set up,
-                or built with interfaces that looked like they hadn't been touched since 2008. HR teams were spending
+                or built with interfaces that looked like they hadn&apos;t been touched since 2008. HR teams were spending
                 their days on data entry instead of the work that actually matters.
               </p>
               <p>
@@ -94,7 +82,7 @@ export default function AboutPage() {
                 works without a 3-day onboarding call.
               </p>
               <p>
-                Today, Brello is trusted by 200+ companies across India. We're just getting started.
+                Brello brings attendance, leave, onboarding, and Indian statutory payroll together without the complexity.
               </p>
             </div>
           </FadeIn>
@@ -102,7 +90,7 @@ export default function AboutPage() {
       </section>
 
       {/* Values */}
-      <section className="py-24 bg-gray-50">
+      <section className="relative z-30 -mt-8 rounded-t-[2rem] py-24 bg-[#faf9ff]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn className="text-center mb-14">
             <h2 className="text-3xl font-black text-gray-900 mb-3">What we believe in</h2>
@@ -128,7 +116,7 @@ export default function AboutPage() {
           <FadeIn>
             <h2 className="text-3xl font-black text-gray-900 mb-4">Meet the team behind Brello</h2>
             <p className="text-gray-500 mb-8">
-              We're a small, passionate team of engineers, designers, and HR obsessives building the future of HR software.
+              We&apos;re a small, passionate team of engineers and designers building the future of HR software.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link

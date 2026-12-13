@@ -51,7 +51,7 @@ export function LeavesModule({
                     <p className="text-[12px] text-gray-500">{req.days} day{req.days > 1 ? "s" : ""}</p>
                   </td>
                   <td className="px-6 py-4 text-gray-500 truncate max-w-[200px]">
-                    "{req.reason}"
+                    &ldquo;{req.reason}&rdquo;
                   </td>
                   <td className="px-6 py-4 text-right">
                     {req.status === "pending" ? (
