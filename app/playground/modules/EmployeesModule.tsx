@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
 import { Search, Plus, MoreHorizontal, Filter } from "lucide-react";
 import { Employee } from "../types";
 
@@ -19,6 +19,22 @@ export function EmployeesModule({
   const [newName, setNewName] = useState("");
   const [newDept, setNewDept] = useState("Engineering");
   const [newDesig, setNewDesig] = useState("");
+  const backdropRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!showAdd) return;
+    if (backdropRef.current) {
+      gsap.fromTo(backdropRef.current, { opacity: 0 }, { opacity: 1, duration: 0.2 });
+    }
+    if (dialogRef.current) {
+      gsap.fromTo(
+        dialogRef.current,
+        { scale: 0.94, opacity: 0, y: 8 },
+        { scale: 1, opacity: 1, y: 0, duration: 0.25, ease: "power2.out" },
+      );
+    }
+  }, [showAdd]);
 
   const filtered = employees.filter(
     (e) => e.name.toLowerCase().includes(search.toLowerCase())
@@ -118,11 +134,10 @@ export function EmployeesModule({
       </div>
 
       {/* Add modal */}
-      <AnimatePresence>
-        {showAdd && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center">
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 bg-[#344054]/40 backdrop-blur-sm" onClick={() => setShowAdd(false)} />
-            <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }} className="relative bg-white rounded-[12px] w-full max-w-md shadow-[0_20px_24px_-4px_rgba(16,24,40,0.08)] border border-[#eaecf0] overflow-hidden">
+      {showAdd && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center">
+          <div ref={backdropRef} className="absolute inset-0 bg-[#344054]/40 backdrop-blur-sm" onClick={() => setShowAdd(false)} />
+          <div ref={dialogRef} className="relative bg-white rounded-[12px] w-full max-w-md shadow-[0_20px_24px_-4px_rgba(16,24,40,0.08)] border border-[#eaecf0] overflow-hidden">
               <div className="px-6 py-5 border-b border-[#eaecf0]">
                 <h3 className="font-bold text-gray-900 text-[18px]">Add new employee</h3>
                 <p className="text-[14px] text-gray-500 mt-1">Fill in the information below to add a new team member.</p>
@@ -147,10 +162,9 @@ export function EmployeesModule({
                 <button onClick={() => setShowAdd(false)} className="px-4 py-2.5 border border-[#d0d5dd] bg-white rounded-lg text-[14px] font-medium text-[#344054] hover:bg-gray-50 shadow-sm">Cancel</button>
                 <button onClick={handleAdd} className="px-4 py-2.5 bg-[#7F56D9] text-white rounded-lg text-[14px] font-semibold hover:bg-[#61219b] shadow-sm">Add Employee</button>
               </div>
-            </motion.div>
           </div>
-        )}
-      </AnimatePresence>
+        </div>
+      )}
     </div>
   );
 }

@@ -1,171 +1,151 @@
 "use client";
+
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
-import { Button } from "@/components/ui/button";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { getLoginUrl, getRegisterUrl } from "@/lib/urls";
 
 const NAV_LINKS = [
-  { label: "Features", href: "/#features" },
-  { label: "How to Use", href: "/how-to-use" },
+  { label: "Modules", href: "/#modules" },
+  { label: "Lifecycle", href: "/#lifecycle" },
+  { label: "Architecture", href: "/#architecture" },
   { label: "Pricing", href: "/pricing" },
-  { label: "About", href: "/about" },
-  { label: "Team", href: "/team" },
+  { label: "Playground", href: "/playground" },
 ];
+
+export function BrelloLogoMark({ inverted = false }: { inverted?: boolean }) {
+  return (
+    <span className="inline-flex items-center gap-2.5 select-none">
+      <span className="grid grid-cols-2 gap-0.5 p-1 rounded-md">
+        <span className="w-2 h-2 rounded-[2px] bg-[#6d28d9]" />
+        <span
+          className={`w-2 h-2 rounded-[2px] ${
+            inverted ? "bg-white/20" : "bg-[#e5e7eb]"
+          }`}
+        />
+        <span className="w-2 h-2 rounded-[2px] bg-[#6d28d9]" />
+        <span className="w-2 h-2 rounded-[2px] bg-[#6d28d9]" />
+      </span>
+      <span
+        className={`font-bold text-base tracking-[-0.03em] transition-colors ${
+          inverted ? "text-white" : "text-[#141414]"
+        }`}
+      >
+        Brello
+      </span>
+    </span>
+  );
+}
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
-  const isHome = pathname === "/";
+  const overDarkHero = false;
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 30);
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const transparent = isHome && !scrolled;
-  const isActive = (href: string) => pathname === href;
-  const webappUrl = process.env.NEXT_PUBLIC_WEBAPP_URL || "http://brello-webapp.s3-website.ap-south-1.amazonaws.com";
-
   return (
-    <nav
+    <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        transparent
+        !scrolled
           ? "bg-transparent"
-          : "bg-white/95 backdrop-blur-lg border-b border-gray-100 shadow-sm"
+          : "bg-white/90 backdrop-blur-xl border-b border-black/[0.06]"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5">
-            <div className="w-8 h-8 bg-[#7F56D9] rounded-xl flex items-center justify-center shadow-sm shadow-[#7F56D9]/40">
-              <span className="text-white font-black text-sm">B</span>
-            </div>
-            <span
-              className={`font-black text-lg tracking-tight transition-colors ${
-                transparent ? "text-white" : "text-gray-900"
-              }`}
-            >
-              Brello
-            </span>
+          <Link href="/" className="shrink-0">
+            <BrelloLogoMark inverted={overDarkHero} />
           </Link>
 
-          {/* Desktop links */}
-          <div className="hidden lg:flex items-center gap-1">
+          <div className="hidden lg:flex items-center gap-7">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`px-3 py-2 text-sm rounded-xl transition-colors ${
-                  isActive(link.href)
-                    ? "text-[#7F56D9] bg-[#EDE9F8] font-semibold"
-                    : transparent
-                    ? "text-gray-300 hover:text-white"
-                    : "text-gray-500 hover:text-gray-900 hover:bg-gray-50"
+                className={`text-xs uppercase tracking-[0.08em] font-medium transition-colors ${
+                  overDarkHero
+                    ? "text-white/75 hover:text-white"
+                    : pathname === link.href
+                      ? "text-[#6d28d9]"
+                      : "text-[#475467] hover:text-[#141414]"
                 }`}
               >
                 {link.label}
               </Link>
             ))}
-            <Link
-              href="/playground"
-              className={`px-3 py-2 text-sm rounded-xl transition-colors font-semibold flex items-center gap-1.5 ${
-                isActive("/playground")
-                  ? "text-[#7F56D9] bg-[#EDE9F8]"
-                  : transparent
-                  ? "text-[#c4a8ff] hover:text-white"
-                  : "text-[#7F56D9] hover:bg-[#EDE9F8]"
+          </div>
+
+          <div className="hidden lg:flex items-center gap-4">
+            <a
+              href={getLoginUrl()}
+              className={`text-xs uppercase tracking-[0.08em] font-semibold transition-colors ${
+                overDarkHero
+                  ? "text-white/80 hover:text-white"
+                  : "text-[#344054] hover:text-[#141414]"
               }`}
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#7F56D9] animate-pulse" />
-              Playground
-            </Link>
-          </div>
-
-          {/* Desktop CTAs */}
-          <div className="hidden lg:flex items-center gap-2">
-            <a href={webappUrl}>
-              <Button
-                variant="ghost"
-                size="sm"
-                className={transparent ? "text-gray-300 hover:text-white hover:bg-white/10" : "text-gray-600"}
-              >
-                Log in
-              </Button>
+              Sign in
             </a>
-            <a href={webappUrl}>
-              <Button
-                size="sm"
-                className="bg-[#7F56D9] hover:bg-[#6d47c4] text-white rounded-xl shadow-sm shadow-[#7F56D9]/25"
-              >
-                Get Started Free
-              </Button>
+            <a
+              href={getRegisterUrl(1)}
+              className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs uppercase tracking-[0.06em] font-semibold rounded-full transition-colors ${
+                overDarkHero
+                  ? "bg-white text-[#1a0d2e] hover:bg-[#ede9f8]"
+                  : "bg-[#6d28d9] text-white hover:bg-[#5b21b6]"
+              }`}
+            >
+              Start Trial
+              <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </div>
 
-          {/* Mobile toggle */}
           <button
-            className={`lg:hidden p-2 rounded-xl transition-colors ${
-              transparent ? "text-white hover:bg-white/10" : "hover:bg-gray-100"
-            }`}
-            onClick={() => setMenuOpen(!menuOpen)}
+            type="button"
+            onClick={() => setMenuOpen((v) => !v)}
+            className={`lg:hidden p-2 ${overDarkHero ? "text-white" : "text-[#141414]"}`}
+            aria-label="Toggle menu"
           >
-            {menuOpen ? (
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            ) : (
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-            )}
+            {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
-      </div>
 
-      {/* Mobile menu */}
-      <AnimatePresence>
         {menuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-white border-t border-gray-100 overflow-hidden"
-          >
-            <div className="px-4 py-4 space-y-1">
-              {[...NAV_LINKS, { label: "Playground", href: "/playground" }].map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`flex items-center py-2.5 px-3 rounded-xl text-sm transition-colors ${
-                    isActive(link.href)
-                      ? "text-[#7F56D9] bg-[#EDE9F8] font-semibold"
-                      : "text-gray-600 hover:bg-gray-50"
-                  }`}
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {link.label}
-                </Link>
-              ))}
-              <div className="pt-3 flex flex-col gap-2">
-                <a href={webappUrl}>
-                  <Button variant="outline" className="w-full rounded-xl">
-                    Log in
-                  </Button>
-                </a>
-                <a href={webappUrl}>
-                  <Button className="w-full bg-[#7F56D9] hover:bg-[#6d47c4] text-white rounded-xl">
-                    Get Started Free
-                  </Button>
-                </a>
-              </div>
+          <div className="lg:hidden bg-white rounded-2xl p-4 mb-3 shadow-xl border border-black/[0.06] space-y-2">
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+                className="block py-2 text-sm font-medium text-[#141414]"
+              >
+                {link.label}
+              </Link>
+            ))}
+            <div className="pt-3 flex flex-col gap-2 border-t border-black/[0.06]">
+              <a
+                href={getLoginUrl()}
+                className="w-full text-center py-2 text-sm font-medium text-[#344054]"
+              >
+                Sign in
+              </a>
+              <a
+                href={getRegisterUrl(1)}
+                className="w-full text-center py-2.5 text-sm font-semibold text-white bg-[#6d28d9] rounded-full"
+              >
+                Start Free Trial
+              </a>
             </div>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
-    </nav>
+      </nav>
+    </header>
   );
 }

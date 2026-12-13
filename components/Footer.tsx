@@ -1,25 +1,23 @@
 import Link from "next/link";
-import { Separator } from "@/components/ui/separator";
+import { BrelloLogoMark } from "./Navbar";
+import { getLoginUrl, getRegisterUrl } from "@/lib/urls";
 
 const LINKS = {
-  Product: [
-    { label: "Features", href: "/#features" },
+  Platform: [
+    { label: "Lifecycle", href: "/#lifecycle" },
+    { label: "Modules", href: "/#modules" },
     { label: "Pricing", href: "/pricing" },
-    { label: "Playground", href: "/playground" },
+    { label: "Live Demo", href: "/playground" },
   ],
   Company: [
     { label: "About Us", href: "/about" },
     { label: "Team", href: "/team" },
     { label: "Contact", href: "/contact" },
-    { label: "Careers", href: "#" },
-  ],
-  Resources: [
     { label: "How to Use", href: "/how-to-use" },
-    { label: "Help Center", href: "#" },
-    { label: "API Docs", href: "#" },
-    { label: "Status", href: "#" },
   ],
-  Legal: [
+  Access: [
+    { label: "Sign In (OTP)", href: getLoginUrl(), external: true },
+    { label: "Start Free Trial", href: getRegisterUrl(1), external: true },
     { label: "Privacy Policy", href: "/privacy" },
     { label: "Terms of Service", href: "/terms" },
   ],
@@ -27,41 +25,47 @@ const LINKS = {
 
 export function Footer() {
   return (
-    <footer className="bg-[#0d0520] border-t border-white/10 py-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-10 mb-12">
-          {/* Brand */}
+    <footer className="bg-[#141414] text-white border-t border-white/10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-10 pb-12 border-b border-white/10">
           <div className="col-span-2">
-            <div className="flex items-center gap-2.5 mb-4">
-              <div className="w-8 h-8 bg-[#7F56D9] rounded-xl flex items-center justify-center">
-                <span className="text-white font-black text-sm">B</span>
-              </div>
-              <span className="font-black text-lg text-white">Brello</span>
+            <div className="mb-4">
+              <BrelloLogoMark inverted />
             </div>
-            <p className="text-sm text-gray-400 leading-relaxed mb-4 max-w-xs">
-              The modern HRMS platform built for growing teams. Simple, powerful, and actually enjoyable to use.
+            <p className="text-sm text-gray-400 leading-relaxed max-w-xs mb-4">
+              Unified HRMS, attendance, Indian statutory payroll, and billing — engineered for teams that want clarity over spreadsheets.
             </p>
             <a
               href="mailto:contact@brello.co.in"
-              className="text-sm text-[#c4a8ff] hover:text-white transition-colors"
+              className="text-sm font-medium text-[#c4b5fd] hover:text-white transition-colors"
             >
               contact@brello.co.in
             </a>
-            <p className="text-xs text-gray-600 mt-3">Made with ❤️ in India</p>
           </div>
 
-          {Object.entries(LINKS).map(([section, links]) => (
+          {Object.entries(LINKS).map(([section, items]) => (
             <div key={section}>
-              <h4 className="font-semibold text-white text-sm mb-4">{section}</h4>
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-4">
+                {section}
+              </h4>
               <ul className="space-y-2.5">
-                {links.map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className="text-sm text-gray-400 hover:text-white transition-colors"
-                    >
-                      {link.label}
-                    </Link>
+                {items.map((item) => (
+                  <li key={item.label}>
+                    {"external" in item && item.external ? (
+                      <a
+                        href={item.href}
+                        className="text-sm text-gray-300 hover:text-white transition-colors"
+                      >
+                        {item.label}
+                      </a>
+                    ) : (
+                      <Link
+                        href={item.href}
+                        className="text-sm text-gray-300 hover:text-white transition-colors"
+                      >
+                        {item.label}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -69,18 +73,16 @@ export function Footer() {
           ))}
         </div>
 
-        <Separator className="bg-white/10 mb-8" />
-
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-gray-500">© 2026 Brello. All rights reserved.</p>
-          <div className="flex items-center gap-5 text-xs text-gray-600">
-            <Link href="/privacy" className="hover:text-gray-400 transition-colors">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+          <p>© {new Date().getFullYear()} Brello HRMS. Built in India.</p>
+          <div className="flex items-center gap-6">
+            <Link href="/privacy" className="hover:text-gray-300 transition-colors">
               Privacy
             </Link>
-            <Link href="/terms" className="hover:text-gray-400 transition-colors">
+            <Link href="/terms" className="hover:text-gray-300 transition-colors">
               Terms
             </Link>
-            <Link href="/contact" className="hover:text-gray-400 transition-colors">
+            <Link href="/contact" className="hover:text-gray-300 transition-colors">
               Contact
             </Link>
           </div>

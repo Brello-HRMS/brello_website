@@ -1,6 +1,6 @@
 "use client";
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FadeIn } from "@/components/FadeIn";
@@ -55,6 +55,19 @@ export default function ContactPage() {
   const [form, setForm] = useState({ name: "", email: "", topic: "General Inquiry", message: "" });
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const submittedRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!submitted || !submittedRef.current) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        submittedRef.current,
+        { opacity: 0, scale: 0.94, y: 12 },
+        { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "power3.out" },
+      );
+    }, submittedRef);
+    return () => ctx.revert();
+  }, [submitted]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -131,9 +144,8 @@ export default function ContactPage() {
             {/* Form */}
             <FadeIn direction="right" className="lg:col-span-3">
               {submitted ? (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
+                <div
+                  ref={submittedRef}
                   className="flex flex-col items-center justify-center text-center py-20 px-8 border-2 border-green-100 bg-green-50/50 rounded-3xl h-full"
                 >
                   <div className="w-16 h-16 rounded-full bg-green-500 flex items-center justify-center mb-5 shadow-lg shadow-green-500/30">
@@ -149,7 +161,7 @@ export default function ContactPage() {
                   >
                     Send another message
                   </Button>
-                </motion.div>
+                </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5 bg-white border border-gray-100 rounded-3xl p-8 shadow-sm">
                   <h2 className="text-xl font-bold text-gray-900 mb-6">Send us a message</h2>

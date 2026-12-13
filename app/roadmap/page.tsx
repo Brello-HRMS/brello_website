@@ -1,9 +1,9 @@
 "use client";
+import gsap from "gsap";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FadeIn } from "@/components/FadeIn";
 import { Badge } from "@/components/ui/badge";
-import { motion } from "framer-motion";
 
 type Status = "done" | "building" | "upcoming" | "planned";
 
@@ -122,9 +122,10 @@ export default function RoadmapPage() {
                   const cfg = STATUS_CONFIG[item.status];
                   return (
                     <FadeIn key={item.title} delay={i * 0.07} direction="up">
-                      <motion.div
-                        whileHover={{ y: -3 }}
-                        className="border border-gray-100 rounded-2xl p-5 hover:border-[#7F56D9]/25 hover:shadow-lg transition-all"
+                      <div
+                        onMouseEnter={(e) => gsap.to(e.currentTarget, { y: -4, duration: 0.2, ease: "power2.out" })}
+                        onMouseLeave={(e) => gsap.to(e.currentTarget, { y: 0, duration: 0.2, ease: "power2.out" })}
+                        className="border border-gray-100 rounded-2xl p-5 hover:border-[#7F56D9]/25 hover:shadow-lg transition-shadow"
                       >
                         <div className="flex items-start justify-between gap-3 mb-2">
                           <h3 className="font-bold text-gray-900 text-sm">{item.title}</h3>
@@ -133,7 +134,7 @@ export default function RoadmapPage() {
                           </span>
                         </div>
                         <p className="text-xs text-gray-500 leading-relaxed">{item.desc}</p>
-                      </motion.div>
+                      </div>
                     </FadeIn>
                   );
                 })}

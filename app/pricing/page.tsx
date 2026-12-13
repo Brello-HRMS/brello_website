@@ -1,64 +1,13 @@
 "use client";
-import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
-import axios from "axios";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FadeIn } from "@/components/FadeIn";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-
-const PLANS = [
-  {
-    name: "Standard",
-    monthly: 99,
-    discount: 0,
-    annual: 0,
-    annualDiscount: 0,
-    desc: "Everything you need to run HR for a growing company.",
-    limit: "Per active employee / month",
-    cta: "Start Free Trial",
-    highlight: true,
-    badge: "Most Popular",
-    features: [
-      "Employee directory & profiles",
-      "Basic attendance tracking",
-      "Leave management",
-      "Holiday calendar",
-      "Payroll processing",
-      "Statutory compliance (PF, ESI, TDS)",
-      "Geofencing attendance",
-      "Custom leave policies",
-      "Reimbursements",
-      "Advanced reports & exports",
-      "5 admin users",
-      "Priority support",
-    ],
-  },
-  {
-    name: "Premium",
-    monthly: 149,
-    discount: 0,
-    annual: 0,
-    annualDiscount: 0,
-    desc: "For larger teams with complex HR and payroll needs.",
-    limit: "Per active employee / month",
-    cta: "Start Free Trial",
-    highlight: false,
-    features: [
-      "Everything in Standard",
-      "Multiple payroll cycles",
-      "Department-wise policies",
-      "Role-based access control",
-      "API access",
-      "Biometric integration",
-      "15 admin users",
-      "Dedicated account manager",
-      "SLA guarantee",
-    ],
-  },
-];
+import { usePlans, type PublicPlan } from "@/lib/plans";
+import { getRegisterUrl } from "@/lib/urls";
 
 const FAQS = [
   {
@@ -85,6 +34,27 @@ const FAQS = [
 
 function FaqItem({ q, a }: { q: string; a: string }) {
   const [open, setOpen] = useState(false);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const iconRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    if (bodyRef.current) {
+      gsap.to(bodyRef.current, {
+        height: open ? "auto" : 0,
+        opacity: open ? 1 : 0,
+        duration: 0.28,
+        ease: "power2.out",
+      });
+    }
+    if (iconRef.current) {
+      gsap.to(iconRef.current, {
+        rotate: open ? 45 : 0,
+        duration: 0.22,
+        ease: "power2.out",
+      });
+    }
+  }, [open]);
+
   return (
     <div className="border border-gray-100 rounded-2xl overflow-hidden">
       <button
@@ -92,57 +62,24 @@ function FaqItem({ q, a }: { q: string; a: string }) {
         className="w-full flex items-center justify-between px-6 py-4 text-left hover:bg-gray-50 transition-colors gap-4"
       >
         <span className="font-semibold text-gray-900 text-sm">{q}</span>
-        <motion.span
-          animate={{ rotate: open ? 45 : 0 }}
-          transition={{ duration: 0.2 }}
-          className="text-gray-400 text-xl shrink-0 leading-none"
+        <span
+          ref={iconRef}
+          className="text-gray-400 text-xl shrink-0 leading-none inline-block"
         >
           +
-        </motion.span>
+        </span>
       </button>
-      <motion.div
-        initial={false}
-        animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }}
-        transition={{ duration: 0.25, ease: "easeInOut" }}
-        className="overflow-hidden"
-      >
+      <div ref={bodyRef} className="overflow-hidden h-0 opacity-0">
         <p className="px-6 pb-4 pt-2 text-sm text-gray-500 leading-relaxed border-t border-gray-50">
           {a}
         </p>
-      </motion.div>
+      </div>
     </div>
   );
 }
 
 export default function PricingPage() {
-  const { data: plans = PLANS as any[], isLoading: loading } = useQuery({
-    queryKey: ["plans"],
-    queryFn: async () => {
-      const response = await axios.get(
-        "https://brello-server-zo43.onrender.com/api/v1/plans",
-      );
-      const data = response.data;
-      const fetchedPlans = Array.isArray(data) ? data : data.data || [];
-      const formattedPlans = fetchedPlans
-        .filter((p: any) => p.name !== "Free" && Number(p.price) > 0)
-        .map((p: any) => ({
-          id: p.id,
-          name: p.name,
-          monthly: Number(p.price),
-          discount: Number(p.discount) || 0,
-          annual: Number(p.price_per_employee_annual) || 0,
-          annualDiscount: Number(p.annual_discount_percent) || 0,
-          desc: p.description || "",
-          limit: "Per active employee / month",
-          cta: "Start Free Trial",
-          highlight: p.name === "Standard",
-          badge: p.name === "Standard" ? "Most Popular" : undefined,
-          features: p.feature || [],
-        }));
-      formattedPlans.sort((a: any, b: any) => a.monthly - b.monthly);
-      return formattedPlans.length > 0 ? formattedPlans : PLANS;
-    },
-  });
+  const { data: plans = [], isLoading: loading } = usePlans();
 
   return (
     <div className="min-h-screen bg-white">
@@ -194,7 +131,7 @@ export default function PricingPage() {
                 Loading plans...
               </div>
             ) : (
-              plans.map((plan: any, i: number) => {
+              plans.map((plan: PublicPlan, i: number) => {
                 const hasDiscount = plan.discount > 0;
                 const effectiveMonthly = hasDiscount
                   ? Math.round(plan.monthly * (1 - plan.discount / 100) * 100) /
@@ -269,7 +206,7 @@ export default function PricingPage() {
                       </p>
 
                       <a
-                        href={`https://brellohrms.netlify.app/auth/register?plan_id=${plan.id}`}
+                        href={getRegisterUrl(plan.id)}
                         className="w-full"
                       >
                         <Button
@@ -323,7 +260,7 @@ export default function PricingPage() {
                 </h3>
                 <p className="text-gray-500 text-sm max-w-lg">
                   500+ employees, multi-entity structure, or custom compliance
-                  requirements? We'll build a plan around you with dedicated
+                  requirements? We&apos;ll build a plan around you with dedicated
                   support and SLA.
                 </p>
               </div>

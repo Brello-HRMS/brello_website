@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { Users, CalendarCheck2, HandCoins, TrendingUp, ChevronRight, CheckCircle2 } from "lucide-react";
 import { Employee, AttStatus, LeaveReq, Module } from "../types";
 

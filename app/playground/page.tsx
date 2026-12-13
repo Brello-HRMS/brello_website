@@ -1,6 +1,6 @@
 "use client";
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
 import { 
   Users, CalendarCheck2, HandCoins, CheckCircle2, Clock, XCircle,
   LayoutDashboard, CalendarCheck, FileX, Layers, 
@@ -36,26 +36,35 @@ const INIT_LEAVES: LeaveReq[] = [
 
 // ─── Toast ────────────────────────────────────────────────────────────────────
 function ToastContainer({ toasts }: { toasts: Array<{ id: number; msg: string; type: "success" | "error" | "info" }> }) {
+  const listRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!listRef.current || toasts.length === 0) return;
+    const latest = listRef.current.lastElementChild;
+    if (latest) {
+      gsap.fromTo(
+        latest,
+        { opacity: 0, y: 16, scale: 0.95 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "power2.out" },
+      );
+    }
+  }, [toasts]);
+
   return (
-    <div className="fixed bottom-6 right-6 z-[100] flex flex-col gap-3 pointer-events-none">
-      <AnimatePresence>
-        {toasts.map((t) => (
-          <motion.div
-            key={t.id}
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.95 }}
-            className={`px-5 py-3.5 rounded-xl shadow-[0_12px_30px_0_rgba(71,84,103,0.15)] text-sm font-medium flex items-center gap-3 bg-white border border-gray-100 ${
-              t.type === "success" ? "text-green-700" : t.type === "error" ? "text-red-700" : "text-blue-700"
-            }`}
-          >
-            {t.type === "success" ? <CheckCircle2 size={18} className="text-green-600" /> : 
-             t.type === "error" ? <XCircle size={18} className="text-red-600" /> : 
-             <Clock size={18} className="text-blue-600" />} 
-            {t.msg}
-          </motion.div>
-        ))}
-      </AnimatePresence>
+    <div ref={listRef} className="fixed bottom-6 right-6 z-[100] flex flex-col gap-3 pointer-events-none">
+      {toasts.map((t) => (
+        <div
+          key={t.id}
+          className={`px-5 py-3.5 rounded-xl shadow-[0_12px_30px_0_rgba(71,84,103,0.15)] text-sm font-medium flex items-center gap-3 bg-white border border-gray-100 ${
+            t.type === "success" ? "text-green-700" : t.type === "error" ? "text-red-700" : "text-blue-700"
+          }`}
+        >
+          {t.type === "success" ? <CheckCircle2 size={18} className="text-green-600" /> : 
+           t.type === "error" ? <XCircle size={18} className="text-red-600" /> : 
+           <Clock size={18} className="text-blue-600" />} 
+          {t.msg}
+        </div>
+      ))}
     </div>
   );
 }
@@ -241,22 +250,25 @@ export default function PlaygroundPage() {
 
                 {/* Module content */}
                 <div className="h-[calc(680px-64px)] relative">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={activeModule}
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
-                      transition={{ duration: 0.2 }}
-                      className="absolute inset-0 overflow-hidden"
-                    >
-                      {activeModule === "dashboard" && <DashboardModule employees={employees} attendance={attendance} leaves={leaves} onSwitch={setActiveModule} />}
-                      {activeModule === "employees" && <EmployeesModule employees={employees} onAddEmployee={addEmployee} onToast={addToast} />}
-                      {activeModule === "attendance" && <AttendanceModule employees={employees} attendance={attendance} onToggle={toggleAttendance} />}
-                      {activeModule === "payroll" && <PayrollModule employees={employees} onToast={addToast} />}
-                      {activeModule === "leaves" && <LeavesModule leaves={leaves} onApprove={approveLeave} onReject={rejectLeave} />}
-                    </motion.div>
-                  </AnimatePresence>
+                  <div
+                    key={activeModule}
+                    ref={(el) => {
+                      if (el) {
+                        gsap.fromTo(
+                          el,
+                          { opacity: 0, y: 10 },
+                          { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" },
+                        );
+                      }
+                    }}
+                    className="absolute inset-0 overflow-hidden"
+                  >
+                    {activeModule === "dashboard" && <DashboardModule employees={employees} attendance={attendance} leaves={leaves} onSwitch={setActiveModule} />}
+                    {activeModule === "employees" && <EmployeesModule employees={employees} onAddEmployee={addEmployee} onToast={addToast} />}
+                    {activeModule === "attendance" && <AttendanceModule employees={employees} attendance={attendance} onToggle={toggleAttendance} />}
+                    {activeModule === "payroll" && <PayrollModule employees={employees} onToast={addToast} />}
+                    {activeModule === "leaves" && <LeavesModule leaves={leaves} onApprove={approveLeave} onReject={rejectLeave} />}
+                  </div>
                 </div>
               </div>
             </div>

@@ -1,6 +1,5 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
 import { Check, X } from "lucide-react";
 import { LeaveReq } from "../types";
 
@@ -34,9 +33,8 @@ export function LeavesModule({
             </tr>
           </thead>
           <tbody>
-            <AnimatePresence>
-              {leaves.map((req) => (
-                <motion.tr layout key={req.id} className="border-b border-[#eaecf0] hover:bg-[#f9fafb] transition-colors bg-white last:border-0">
+            {leaves.map((req) => (
+              <tr key={req.id} className="border-b border-[#eaecf0] hover:bg-[#f9fafb] transition-colors bg-white last:border-0">
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-3">
                       <div className="w-9 h-9 rounded-full bg-[#ede9f8] text-[#7F56D9] flex items-center justify-center font-bold text-[12px]">
@@ -73,9 +71,8 @@ export function LeavesModule({
                       </span>
                     )}
                   </td>
-                </motion.tr>
+                </tr>
               ))}
-            </AnimatePresence>
             {leaves.length === 0 && (
               <tr>
                 <td colSpan={5} className="px-6 py-12 text-center text-gray-500">No leave requests found.</td>
